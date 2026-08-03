@@ -11,26 +11,15 @@ async def main(): # 2. Required
     screen = pygame.display.set_mode((800, 600))
     clock = pygame.time.Clock()
 
-try:
-    import debugger
-    DEBUGGER_AVAILABLE = True
-except ImportError:
-    debugger = None
-    DEBUGGER_AVAILABLE = False
+    
+DEBUGGER_AVAILABLE = False
+CONSOLE_AVAILABLE = False
 
-try:
-    import game_console
-    CONSOLE_AVAILABLE = True
-    game_console.start() # Fire up the background thread immediately
-except ImportError:
-    game_console = None
-    CONSOLE_AVAILABLE = False
-
-from Prices import *
-from Tier import *
-from ascension  import *
-from Prices import amount_sum
-from Tier import tier_cost
+from .Prices import *
+from .Tier import *
+from .ascension import *
+from .Prices import amount_sum
+from .Tier import tier_cost
 
 
 # Save File
