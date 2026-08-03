@@ -4,6 +4,12 @@ import math
 import json
 import threading
 import os
+import asyncio
+
+async def main(): # 2. Required
+    pygame.init()
+    screen = pygame.display.set_mode((800, 600))
+    clock = pygame.time.Clock()
 
 try:
     import debugger
@@ -1356,11 +1362,11 @@ while running:
     ########
 
 
-    pygame.display.flip()
 
-    pygame.display.flip()
     pygame.display.flip()
     clock.tick(60)
-
+    await asyncio.sleep(0)
+    
+asyncio.run(main())
 pygame.quit()
 sys.exit()
